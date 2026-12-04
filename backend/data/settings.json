@@ -1,0 +1,9 @@
+{
+  "confidence_threshold": 0.35,
+  "processing_fps": 6.0,
+  "warning_risk_threshold": 0.45,
+  "high_risk_threshold": 0.72,
+  "ttc_warning_seconds": 3.0,
+  "ttc_high_risk_seconds": 1.4,
+  "selected_model": "both"
+}
