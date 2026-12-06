@@ -73,6 +73,23 @@ Open `http://localhost:8000`.
 
 ---
 
+## Deploying the Frontend to GitHub Pages
+
+GitHub Pages only serves static files, so it cannot run the Python backend (YOLOv8, PyTorch, FFmpeg). The workflow in `.github/workflows/deploy-pages.yml` builds the React frontend in one of two modes:
+
+- **Static demo (default):** the site reads saved results from `frontend/public/demo/` (a real pipeline run on one traffic clip plus its annotated video). Dashboards, charts, near-miss and model-comparison views, and ground-truth Precision/Recall/F1 all work in the browser. Uploading new video is disabled, and a banner says so.
+- **Live backend:** host the FastAPI backend somewhere that can run it (Render, Railway, a Hugging Face Space via the `Dockerfile`, a VM), then set the repository variable `ROADGUARD_API_URL` (Settings → Secrets and variables → Actions → Variables) to its URL, e.g. `https://roadguard.example.com`. The next deploy talks to that backend instead.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Every push to `main` then redeploys; the site appears at `https://<user>.github.io/<repo>/`.
+
+To refresh the demo data after processing new videos locally:
+```bash
+python scripts/export_static_demo.py            # most recent completed analysis
+python scripts/export_static_demo.py <id> <id>  # specific analyses
+```
+
+---
+
 ## Running on Replit
 This repository includes `.replit`, `replit.nix`, and `start.sh`:
 1. Import the repository into Replit.

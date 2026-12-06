@@ -18,6 +18,7 @@ import {
   saveSettings,
   submitGroundTruthEvaluation,
   uploadVideo,
+  STATIC_DEMO,
 } from './api';
 import DashboardPage from './pages/DashboardPage';
 import VideoAnalysisPage from './pages/VideoAnalysisPage';
@@ -137,11 +138,15 @@ export default function App() {
                 <Activity className="w-3.5 h-3.5 text-emerald-400" />
                 Backend API
               </span>
-              <span className={health ? 'text-emerald-400 font-mono' : 'text-red-400 font-mono'}>
-                {health ? 'ONLINE' : 'OFFLINE'}
-              </span>
+              {STATIC_DEMO ? (
+                <span className="text-amber-400 font-mono">STATIC DEMO</span>
+              ) : (
+                <span className={health ? 'text-emerald-400 font-mono' : 'text-red-400 font-mono'}>
+                  {health ? 'ONLINE' : 'OFFLINE'}
+                </span>
+              )}
             </div>
-            {health && (
+            {health && !STATIC_DEMO && (
               <>
                 <div className="flex justify-between text-[11px] text-slate-400">
                   <span>Compute</span>
@@ -161,6 +166,14 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 min-w-0 p-5 md:p-8 overflow-y-auto">
+        {STATIC_DEMO && (
+          <div className="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
+            <strong className="font-semibold">Static demo.</strong> This page shows saved results from a real run of
+            the YOLOv8 + CNN / CNN-LSTM pipeline on one traffic clip. Analyzing new video needs the Python backend,
+            which GitHub Pages cannot host; see the project README to run it locally.
+          </div>
+        )}
+
         {backendError && (
           <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center justify-between">
             <span>Backend connection error: {backendError}</span>

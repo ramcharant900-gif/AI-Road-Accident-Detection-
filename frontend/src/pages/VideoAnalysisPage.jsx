@@ -10,6 +10,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { RiskBadge } from '../components/Badges';
+import { STATIC_DEMO } from '../api';
 
 export default function VideoAnalysisPage({
   analyses,
@@ -212,7 +213,7 @@ export default function VideoAnalysisPage({
                 <RiskBadge level={activeAnalysis.overall_risk_level} />
                 {activeAnalysis.processed_video_url && (
                   <a
-                    href={`${activeAnalysis.processed_video_url}?download=1`}
+                    href={STATIC_DEMO ? activeAnalysis.processed_video_url : `${activeAnalysis.processed_video_url}?download=1`}
                     download
                     className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"
                   >
@@ -229,12 +230,18 @@ export default function VideoAnalysisPage({
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
                   Original Uploaded Video
                 </p>
-                <video
-                  key={activeAnalysis.original_video_url}
-                  src={activeAnalysis.original_video_url}
-                  controls
-                  className="w-full rounded-lg bg-black border border-slate-800 aspect-video"
-                />
+                {activeAnalysis.original_video_url ? (
+                  <video
+                    key={activeAnalysis.original_video_url}
+                    src={activeAnalysis.original_video_url}
+                    controls
+                    className="w-full rounded-lg bg-black border border-slate-800 aspect-video"
+                  />
+                ) : (
+                  <div className="w-full rounded-lg bg-black border border-slate-800 aspect-video flex items-center justify-center text-xs text-slate-500 p-4 text-center">
+                    The original upload is not published with this demo.
+                  </div>
+                )}
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2">
