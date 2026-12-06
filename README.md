@@ -39,6 +39,12 @@ ROADGUARD AI is a full-stack computer vision and deep learning web application b
 - Node.js 18+ and npm
 - FFmpeg (`imageio-ffmpeg` is bundled automatically in `backend/requirements.txt`, or install system `ffmpeg`)
 
+### Quick start on Windows
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run_backend.ps1
+```
+The first run creates `backend\.venv` and installs everything (several GB with PyTorch), then starts the backend on `http://localhost:8000`.
+
 ### 1. Backend Setup
 ```bash
 cd backend
@@ -48,6 +54,8 @@ python -m venv .venv
 # Linux/macOS:
 # source .venv/bin/activate
 
+# CPU-only PyTorch (smaller download); skip this line if you have a CUDA GPU setup
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
@@ -78,7 +86,8 @@ Open `http://localhost:8000`.
 GitHub Pages only serves static files, so it cannot run the Python backend (YOLOv8, PyTorch, FFmpeg). The workflow in `.github/workflows/deploy-pages.yml` builds the React frontend in one of two modes:
 
 - **Static demo (default):** the site reads saved results from `frontend/public/demo/` (a real pipeline run on one traffic clip plus its annotated video). Dashboards, charts, near-miss and model-comparison views, and ground-truth Precision/Recall/F1 all work in the browser. Uploading new video is disabled, and a banner says so.
-- **Live backend:** host the FastAPI backend somewhere that can run it (Render, Railway, a Hugging Face Space via the `Dockerfile`, a VM), then set the repository variable `ROADGUARD_API_URL` (Settings → Secrets and variables → Actions → Variables) to its URL, e.g. `https://roadguard.example.com`. The next deploy talks to that backend instead.
+- **Live backend from your own PC:** run `scripts\run_backend.ps1`, then in a second terminal `scripts\start_tunnel.ps1` (needs `winget install --id Cloudflare.cloudflared`). Put the printed `https://….trycloudflare.com` address in the `ROADGUARD_API_URL` variable described below and re-run the workflow. The address changes each time the tunnel restarts, and while the variable is set the site needs your PC and tunnel running.
+- **Live backend, hosted:** host the FastAPI backend somewhere that can run it (Render, Railway, a Hugging Face Space via the `Dockerfile`, a VM), then set the repository variable `ROADGUARD_API_URL` (Settings → Secrets and variables → Actions → Variables) to its URL, e.g. `https://roadguard.example.com`. The next deploy talks to that backend instead.
 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Every push to `main` then redeploys; the site appears at `https://<user>.github.io/<repo>/`.
 
@@ -87,6 +96,15 @@ To refresh the demo data after processing new videos locally:
 python scripts/export_static_demo.py            # most recent completed analysis
 python scripts/export_static_demo.py <id> <id>  # specific analyses
 ```
+
+---
+
+## Running with Docker
+```bash
+docker build -t roadguard-ai .
+docker run -p 7860:7860 roadguard-ai
+```
+Open `http://localhost:7860` (frontend and API on one server). The same image runs as a Hugging Face Docker Space.
 
 ---
 

@@ -1,0 +1,18 @@
+# Web API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.6
+
+# Vision / ML
+numpy>=1.26
+scipy>=1.11
+opencv-python-headless>=4.9
+ultralytics>=8.2
+# torch/torchvision: for a smaller CPU-only install, run first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
+
+# Bundled FFmpeg binary for H.264 output (used when no system ffmpeg is on PATH)
+imageio-ffmpeg>=0.4.9
